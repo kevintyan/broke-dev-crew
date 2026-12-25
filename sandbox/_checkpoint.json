@@ -1,0 +1,9 @@
+{
+  "requirements": "Build a single-user Pomodoro task manager that tracks tasks, completed focus sessions, and daily focus minutes summary.",
+  "completed": [
+    "spec_task",
+    "code_task",
+    "frontend_task",
+    "test_task"
+  ]
+}

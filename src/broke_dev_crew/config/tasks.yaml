@@ -1,0 +1,64 @@
+spec_task:
+  description: >
+    Critically review these user requirements and produce a complete MVP specification BEFORE any code is written:
+    {requirements}
+
+    Constraints:
+    - Single-user local Python app in a flat sandbox directory (no subdirectories/packages)
+    - Backend: Python standard library ONLY
+    - Frontend: Gradio 6 ONLY
+
+    Return the complete Markdown specification directly as your final answer (it will be saved
+    to sandbox/spec.md automatically). Use these exact markdown sections:
+    1. ## Scope Review (Approved / Simplified / Cut with rationale)
+    2. ## Final Locked Requirements
+    3. ## Backend Design (exact module filename, classes, and function signatures — NO implementation code)
+    4. ## Frontend Design (Gradio 6 contract: build_demo(), LAUNCH_KWARGS, theme/css in .launch() only)
+    5. ## Test Plan (key happy paths and edge cases for unittest)
+  expected_output: >
+    A structured scope review and flat-directory technical specification saved to sandbox/spec.md
+    with exact module/function signatures and Gradio 6 API rules.
+  output_file: sandbox/spec.md
+
+code_task:
+  description: >
+    Implement the backend Python module(s) described in spec_task strictly following the
+    Final Locked Requirements and Backend Design.
+    - Use Python standard library ONLY.
+    - Handle missing/empty data files gracefully on cold start (never crash with FileNotFoundError).
+    - Write files into the sandbox using your sandbox tools.
+    - Run a quick Python import/smoke check using run_python to confirm zero syntax or runtime errors.
+  expected_output: >
+    Working stdlib-only backend Python file(s) written to the sandbox and verified with a smoke check.
+  context:
+    - spec_task
+
+frontend_task:
+  description: >
+    Build app.py in the sandbox implementing a polished, single-user Gradio 6 UI for the backend module.
+    - Use Python stdlib + Gradio 6 ONLY (NEVER import pandas or other third-party packages).
+    - Obey the palette (#ecad0a, #209dd7, #753991 + grays) in both light and dark mode.
+    - Expose build_demo() and LAUNCH_KWARGS; pass theme/css only to .launch(), never gr.Blocks() or components.
+    - Never call .click() on gr.File; use gr.Button.
+    - write_sandbox_file automatically validates app.py on save. Once it reports AUTO-VALIDATION: PASSED,
+      write a short _validate.py (without calling .launch()) and finish immediately.
+  expected_output: >
+    Verified app.py (AUTO-VALIDATION: PASSED) and _validate.py written to sandbox/.
+  context:
+    - spec_task
+    - code_task
+
+test_task:
+  description: >
+    Write a single stdlib unittest file (test_backend.py) in the sandbox testing the backend module.
+    - Do NOT write tests for app.py and do NOT use pytest.
+    - Use tempfile.TemporaryDirectory() for any file storage tests.
+    - Run test_backend.py via run_python.
+    - Fix any backend defects until all tests pass, without breaking app.py's interface.
+    - If you edit the backend, re-run _validate.py to confirm app.py still builds cleanly.
+  expected_output: >
+    Passing test_backend.py written to the sandbox and a concise test results summary in sandbox/test_summary.md.
+  context:
+    - spec_task
+    - code_task
+  output_file: sandbox/test_summary.md

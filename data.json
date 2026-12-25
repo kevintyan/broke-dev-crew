@@ -1,0 +1,42 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Belajar",
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "title": "Istirahat",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "title": "Belajar",
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "title": "Belajar 2",
+      "status": "pending"
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-12-25",
+      "duration_minutes": 25
+    },
+    {
+      "date": "2026-12-25",
+      "duration_minutes": 25
+    },
+    {
+      "date": "2026-12-25",
+      "duration_minutes": 25
+    },
+    {
+      "date": "2026-12-25",
+      "duration_minutes": 25
+    }
+  ]
+}
